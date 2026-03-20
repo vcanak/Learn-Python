@@ -24,14 +24,16 @@ Author: Python Learning Series
 # IMPORTS
 # ============================================================================
 
-import sys
 import gc
-import weakref
+import random
+import sys
 import array
 import copy
 import timeit
 import tracemalloc
-from collections import deque  # noqa: F401
+import weakref
+from collections import Counter, deque
+from contextlib import contextmanager
 
 print("=" * 70)
 print("   PYTHON MEMORY MANAGEMENT AND OPTIMIZATION")
@@ -534,6 +536,9 @@ print("\n--- collections.deque vs list ---")
 
 print("list.insert(0, x) is O(n) — must shift all elements")
 print("deque.appendleft(x) is O(1) — no shifting needed")
+demo_deque = deque([1, 2, 3])
+demo_deque.appendleft(0)
+print(f"deque demo: {demo_deque}")
 print()
 
 # Demonstrate timing difference
@@ -603,7 +608,6 @@ print("Good: with open('file.txt') as f:  # auto-closes!")
 print()
 
 # Example with a custom context manager:
-from contextlib import contextmanager  # noqa: E402
 
 
 @contextmanager
@@ -1205,9 +1209,6 @@ print(f"Generator uses {peak_list / max(peak_gen, 1):.0f}x less memory!")
 
 # --- Exercise 4 Solution ---
 print("\n--- Exercise 4 Solution ---")
-
-import random  # noqa: E402
-from collections import Counter  # noqa: E402
 
 words = ["apple", "banana", "cherry", "date", "elderberry"]
 text = [random.choice(words) for _ in range(100_000)]

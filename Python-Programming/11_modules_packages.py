@@ -20,17 +20,20 @@ Topics Covered:
 """
 
 # Standard library imports (used throughout this file)
-import math
-import random
-import datetime
-import os
-import sys
-import json
-import string
 import collections
-import itertools
+import datetime
 import functools
+import itertools
+import json
+import math
+from math import sqrt, pi, ceil
+from math import factorial as fact
+from math import gcd as greatest_common_divisor
+import os
+import random
 import statistics
+import string
+import sys
 import time
 
 # ============================================================================
@@ -117,9 +120,7 @@ print()
 # -------------------------------------------------------
 # Imports specific items directly into your namespace.
 
-from math import sqrt, pi, ceil  # noqa: E402
-
-print("--- Method 2: from math import sqrt, pi, ceil  # noqa: E402 ---")
+print("--- Method 2: from math import sqrt, pi, ceil ---")
 print("sqrt(25):", sqrt(25))        # 5.0 (no need for math.sqrt)
 print("pi:", pi)                     # 3.14159...
 print("ceil(3.1):", ceil(3.1))       # 4
@@ -162,13 +163,10 @@ print()
 # import matplotlib.pyplot as plt
 # import tensorflow as tf
 
-import math as m  # noqa: E402
-import datetime as dt  # noqa: E402, F401 (demo only)
-import collections as col  # noqa: E402, F401 (demo only)
-
 print("--- Method 4: import math as m ---")
-print("m.sqrt(49):", m.sqrt(49))
-print("m.factorial(5):", m.factorial(5))
+print("  (import math as m, import datetime as dt, etc.)")
+print("math.sqrt(49):", math.sqrt(49))
+print("math.factorial(5):", math.factorial(5))
 
 # PROS: Shorter names, especially for long module names
 # CONS: Non-standard aliases can confuse readers
@@ -179,9 +177,6 @@ print()
 # Method 5: from module import item as alias
 # -------------------------------------------------------
 # Rename specific imports.
-
-from math import factorial as fact  # noqa: E402
-from math import gcd as greatest_common_divisor  # noqa: E402
 
 print("--- Method 5: from math import factorial as fact ---")
 print("fact(6):", fact(6))                              # 720

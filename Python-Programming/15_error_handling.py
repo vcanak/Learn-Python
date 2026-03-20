@@ -30,6 +30,8 @@ import contextlib
 import math
 import os
 import sys
+import tempfile
+from contextlib import contextmanager
 
 # =============================================================================
 # SECTION 1: WHAT ARE EXCEPTIONS?
@@ -123,7 +125,7 @@ print("=" * 70)
 print("\n--- 2.1: NameError (variable not defined) ---")
 # Like looking for a book on your shelf that you never bought.
 try:
-    print(undefined_variable)  # noqa: F821
+    print(eval("undefined_variable"))  # triggers NameError at runtime
 except NameError as e:
     print(f"  NameError: {e}")
     print("  Cause: Using a variable that hasn't been created yet.")
@@ -234,7 +236,8 @@ except AttributeError as e:
 print("\n--- 2.9: ImportError / ModuleNotFoundError ---")
 # Like trying to use a tool that isn't in your toolbox.
 try:
-    import nonexistent_module_xyz  # noqa: F401
+    import importlib
+    importlib.import_module("nonexistent_module_xyz")
 except ModuleNotFoundError as e:
     print(f"  ModuleNotFoundError: {e}")
     print("  Cause: The module is not installed or doesn't exist.")
@@ -481,8 +484,6 @@ for text in numbers_text:
 
 # --- Example 4.3: else with file operations ---
 print("\n--- Example 4.3: else with file operations ---")
-
-import tempfile  # noqa: E402
 
 temp_file = os.path.join(tempfile.gettempdir(), "test_else.txt")
 with open(temp_file, 'w') as f:
@@ -1175,8 +1176,7 @@ print("\n--- Example 9.1: 'with' is like try/finally ---")
 
 # Manual way:
 print("  Manual (try/finally):")
-import tempfile as _tf  # noqa: E402
-_tmp = _tf.NamedTemporaryFile(mode='w', suffix='.txt', delete=False)
+_tmp = tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False)
 _tmp_path = _tmp.name
 _tmp.close()
 
@@ -1272,8 +1272,6 @@ except ZeroDivisionError:
 
 # --- Example 9.4: contextlib for simple context managers ---
 print("\n--- Example 9.4: @contextmanager decorator ---")
-
-from contextlib import contextmanager  # noqa: E402
 
 
 @contextmanager

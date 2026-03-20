@@ -41,8 +41,7 @@ WHY METACLASSES?
 
 import json
 import time
-from dataclasses import dataclass  # noqa: F401
-from abc import ABC, abstractmethod  # noqa: F401 (used in exercises)
+from dataclasses import dataclass
 
 
 # =============================================================

@@ -31,14 +31,19 @@
 # =====================================================================
 # Standard library imports (always available)
 # =====================================================================
+import collections
+import csv
 import json
 import math
-import os  # noqa: F401
-import sys  # noqa: F401
+import os
+import pathlib
+import statistics
+import sys
 import time
-import urllib.request
 import urllib.error
 import urllib.parse
+import urllib.request
+from collections import defaultdict
 
 
 # =====================================================================
@@ -121,16 +126,13 @@ for lib_name in libraries_to_check:
 # --- Example 3: Standard library modules you might not know ---
 print("\n--- Lesser-known standard library gems ---")
 
-import collections  # noqa: E402
 counter = collections.Counter("mississippi")
 print(f"  Counter('mississippi') = {counter}")
 
-import statistics  # noqa: E402
 data = [2, 4, 6, 8, 10]
 print(f"  statistics.mean({data}) = {statistics.mean(data)}")
 print(f"  statistics.stdev({data}) = {statistics.stdev(data):.2f}")
 
-import pathlib  # noqa: E402
 current = pathlib.Path(".")
 print(f"  pathlib.Path('.').resolve() = {current.resolve()}")
 
@@ -287,8 +289,9 @@ for cmd, desc in pip_commands.items():
 # --- Example 2: Checking pip version programmatically ---
 print("--- Checking pip availability from Python ---")
 try:
-    import pip  # noqa: E402
-    print(f"  pip version: {pip.__version__}")
+    import importlib
+    pip_mod = importlib.import_module("pip")
+    print(f"  pip version: {pip_mod.__version__}")
 except ImportError:
     print("  pip module not directly importable (this is normal)")
 
@@ -391,7 +394,7 @@ print("  Goal: Fetch data from a URL")
 
 # Try with requests first, then fall back to urllib
 try:
-    import requests as req_lib  # noqa: E402
+    import requests as req_lib
 
     print("\n  Using 'requests' library:")
     print("    import requests")
@@ -444,7 +447,7 @@ print("  Query parameters are the ?key=value parts in URLs.")
 print("  Example: https://api.example.com/search?q=python&page=1")
 
 try:
-    import requests as req_lib  # noqa: E402
+    import requests as req_lib
 
     print("\n  Using requests:")
     print("    params = {'q': 'python', 'page': '1'}")
@@ -482,7 +485,7 @@ print("\n\n--- Example 3: POST request ---")
 print("  POST sends data TO the server (like submitting a form).")
 
 try:
-    import requests as req_lib  # noqa: E402
+    import requests as req_lib
 
     print("\n  Using requests:")
     print("    data = {'username': 'ali', 'score': 95}")
@@ -543,7 +546,7 @@ print("\n\n--- Example 5: Error handling ---")
 print("  Always handle errors when making network calls!")
 
 try:
-    import requests as req_lib  # noqa: E402
+    import requests as req_lib
 
     print("\n  Pattern 1: Check status code manually")
     print("    r = requests.get(url, timeout=10)")
@@ -640,7 +643,7 @@ print("=" * 60)
 print("\n--- Example 1: Creating arrays ---")
 
 try:
-    import numpy as np  # noqa: E402
+    import numpy as np
 
     print("\n  numpy IS installed! Showing numpy examples.\n")
 
@@ -692,7 +695,7 @@ print("  numpy lets you do math on entire arrays at once!")
 print("  No loops needed — this is called 'vectorization'.")
 
 try:
-    import numpy as np  # noqa: E402
+    import numpy as np
 
     a = np.array([10, 20, 30, 40, 50])
     b = np.array([1, 2, 3, 4, 5])
@@ -735,7 +738,7 @@ print(f"  a[a > 25] = {filt_py}")
 print("\n\n--- Example 3: Statistical functions ---")
 
 try:
-    import numpy as np  # noqa: E402
+    import numpy as np
 
     data = np.array([23, 45, 12, 67, 34, 89, 56, 78])
     print(f"\n  data = {data}")
@@ -751,7 +754,6 @@ except ImportError:
     print("  numpy not installed. pip install numpy")
 
 print("\n  --- Pure Python equivalents ---")
-import statistics  # noqa: E402
 data_py = [23, 45, 12, 67, 34, 89, 56, 78]
 print(f"  data = {data_py}")
 print(f"  sum(data)             = {sum(data_py)}")
@@ -767,7 +769,7 @@ print(f"  sorted(data)          = {sorted(data_py)}")
 print("\n\n--- Example 4: Reshaping arrays ---")
 
 try:
-    import numpy as np  # noqa: E402
+    import numpy as np
 
     arr = np.arange(1, 13)
     print(f"\n  Original: {arr}  (shape: {arr.shape})")
@@ -816,7 +818,7 @@ py_time = time.time() - start
 print(f"\n  Pure Python: {SIZE:,} additions in {py_time:.4f}s")
 
 try:
-    import numpy as np  # noqa: E402
+    import numpy as np
 
     start = time.time()
     np_a = np.arange(SIZE)
@@ -883,7 +885,7 @@ students_data = {
 print("\n--- Example 1: Creating a DataFrame ---")
 
 try:
-    import pandas as pd  # noqa: E402
+    import pandas as pd
 
     df = pd.DataFrame(students_data)
     print("\n  pandas DataFrame:")
@@ -908,7 +910,7 @@ print(f"  Columns: {list(students_data.keys())}")
 print("\n\n--- Example 2: Basic operations ---")
 
 try:
-    import pandas as pd  # noqa: E402
+    import pandas as pd
     df = pd.DataFrame(students_data)
 
     print("\n  df.head(3):  (first 3 rows)")
@@ -939,7 +941,7 @@ print(f"    max   = {max(grades)}")
 print("\n\n--- Example 3: Selecting and filtering ---")
 
 try:
-    import pandas as pd  # noqa: E402
+    import pandas as pd
     df = pd.DataFrame(students_data)
 
     print("\n  Select one column: df['name']")
@@ -990,7 +992,7 @@ print("\n\n--- Example 4: GroupBy (aggregate by category) ---")
 print("  GroupBy is like pivot tables in Excel!")
 
 try:
-    import pandas as pd  # noqa: E402
+    import pandas as pd
     df = pd.DataFrame(students_data)
 
     print("\n  df.groupby('city')['grade'].mean():")
@@ -1005,7 +1007,6 @@ except ImportError:
     print("  pandas not installed. pip install pandas")
 
 print("\n  --- Pure Python equivalent ---")
-from collections import defaultdict  # noqa: E402
 city_grades = defaultdict(list)
 for city, grade in zip(
     students_data['city'],
@@ -1036,7 +1037,6 @@ print("                    encoding='utf-8', # encoding")
 print("                    header=0)         # header row")
 
 print("\n  --- Pure Python equivalent ---")
-import csv  # noqa: E402
 
 # Write CSV
 csv_filename = '/tmp/sample_students.csv'

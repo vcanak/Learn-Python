@@ -20,6 +20,8 @@ Topics Covered:
 ==============================================================================
 """
 
+import time
+
 # ============================================================================
 # SECTION 1: WHAT IS A SET?
 # ============================================================================
@@ -641,8 +643,6 @@ print()
 # Imagine checking if a username is taken from a list of 1 million users.
 # With a list: Python checks each element one by one. SLOW.
 # With a set: Python computes the hash and jumps right to it. FAST.
-
-import time  # noqa: E402 (placed here near its usage for teaching clarity)
 
 # Create a large collection
 large_list = list(range(1_000_000))

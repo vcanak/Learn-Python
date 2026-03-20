@@ -15,12 +15,11 @@ entire OOP course into practical wisdom and a full project.
 """
 
 import unittest
-import io  # noqa: F401
 import sys
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field  # noqa: F401
+from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import List, Dict, Optional, Callable, Any  # noqa: F401
+from typing import List, Dict, Optional, Callable
 from enum import Enum, auto
 
 

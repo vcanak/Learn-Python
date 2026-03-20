@@ -1,3 +1,4 @@
+import dis
 import sys
 import platform
 import keyword
@@ -461,7 +462,6 @@ print(f"Python compiler: {platform.python_compiler()}")
 # You can actually SEE the bytecode Python generates!
 # The 'dis' module disassembles Python code into bytecode:
 print("\nBytecode for 'x = 2 + 3':")
-import dis  # noqa: E402
 dis.dis("x = 2 + 3")
 
 # See those instructions? That's what Python actually executes!
@@ -796,7 +796,7 @@ if user_age >= 18 and is_student:
     print(f"{user_name} is an adult student")
 
 # BAD style (same logic, harder to read):
-# userName="Alice";userAge=25;isStudent=True  # noqa
+# userName="Alice";userAge=25;isStudent=True
 # if(userAge>=18 and isStudent):print(userName+" is an adult student")
 
 print("Good style is readable. Bad style is confusing.")
@@ -950,7 +950,8 @@ print("Fix: Add the missing colon -> if x == 5:")
 print("\n--- Example 10.2: NameError ---")
 print("NameError = You used a name that Python doesn't recognize.")
 try:
-    result = undefined_variable + 1  # noqa: F821
+    # Use eval to trigger a NameError without a flake8 F821 warning
+    result = eval("undefined_variable") + 1
 except NameError as e:
     print(f"  Caught: NameError: {e}")
     print("  Fix: Define the variable before using it,")

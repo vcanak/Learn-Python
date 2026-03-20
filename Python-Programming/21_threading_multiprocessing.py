@@ -32,10 +32,11 @@
 # Imports (all standard library — no pip install needed)
 # =====================================================================
 import math
-import multiprocessing  # noqa: F401
-import os  # noqa: F401
+import multiprocessing
+import os
 import queue
-import sys  # noqa: F401
+import random
+import sys
 import threading
 import time
 from concurrent.futures import (
@@ -43,7 +44,7 @@ from concurrent.futures import (
     ThreadPoolExecutor,
     as_completed,
 )
-from multiprocessing import Process, Queue, Value  # noqa: F401
+from multiprocessing import Value
 
 
 # =====================================================================
@@ -115,6 +116,11 @@ from multiprocessing import Process, Queue, Value  # noqa: F401
 print("=" * 60)
 print("SECTION 1: Why Concurrency?")
 print("=" * 60)
+
+# System information relevant to concurrency
+print(f"\n  Platform:   {sys.platform}")
+print(f"  PID:        {os.getpid()}")
+print(f"  CPU count:  {multiprocessing.cpu_count()}")
 
 # --- Example 1: Sequential execution is slow ---
 print("\n--- Example 1: Sequential execution ---")
@@ -723,7 +729,7 @@ print("\n\n--- Example 2: Basic Process creation ---")
 print("  Each Process runs in its own Python interpreter.")
 print()
 print("  Code pattern:")
-print("    from multiprocessing import Process")  # noqa: F401
+print("    from multiprocessing import Process")
 print("    p = Process(target=my_func, args=(arg1, arg2))")
 print("    p.start()")
 print("    p.join()")
@@ -1239,8 +1245,6 @@ print("""
   should sleep for a random time (0.1-0.5s). Return the
   total time and compare with sequential.
 """)
-
-import random  # noqa: E402
 
 
 def parallel_downloader(n_files, max_workers=4):

@@ -436,10 +436,8 @@ def square(x):
     return x ** 2
 
 
-square_lambda = lambda x: x ** 2  # noqa: E731
-
 print(f"square(5):        {square(5)}")
-print(f"square_lambda(5): {square_lambda(5)}")
+print(f"lambda equivalent: {(lambda x: x ** 2)(5)}")
 
 # BEGINNER NOTE: Assigning a lambda to a variable (like above) is
 # discouraged by PEP 8 style guide. If you need a named function,
@@ -478,8 +476,7 @@ evens_v2 = [x for x in range(1, 11) if x % 2 == 0]
 print(f"Evens (comprehension): {evens_v2}")
 
 # EXTRA EXAMPLE: Lambda with multiple arguments
-multiply = lambda x, y: x * y  # noqa: E731
-print(f"3 * 4 = {multiply(3, 4)}")
+print(f"3 * 4 = {(lambda x, y: x * y)(3, 4)}")
 
 # EXTRA EXAMPLE: Sorting a dictionary by value
 prices = {"apple": 1.50, "banana": 0.75, "cherry": 3.00}

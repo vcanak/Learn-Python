@@ -25,11 +25,12 @@ All examples use temporary files/directories so they run cleanly everywhere.
 # =============================================================================
 # IMPORTS
 # =============================================================================
-import os
 import csv
+import datetime
 import json
-import tempfile
+import os
 import shutil
+import tempfile
 from pathlib import Path
 
 # We create a temporary directory that ALL examples will use.
@@ -371,8 +372,6 @@ with open(report_file, 'r') as f:
 
 # --- Example 4.6: Building a simple log system ---
 print("--- Example 4.6: Simple logging system ---")
-
-import datetime  # noqa: E402
 
 
 def log_message(filepath, level, message):

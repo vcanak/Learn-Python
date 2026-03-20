@@ -1,4 +1,3 @@
-import sys  # noqa: F401 (used in examples below)
 import math
 import decimal
 
@@ -1355,8 +1354,8 @@ print(f"Use // for integer result: 10 // 2 = {10 // 2}")
 # --- Mistake 7: Mutable default arguments ---
 print("\n--- Mistake 7: Comparing with None ---")
 x = None
-print(f"x == None:  {x == None}")   # Works but bad practice  # noqa: E711
 print(f"x is None:  {x is None}")   # Correct way!
+print("Avoid 'x == None'; use 'x is None' instead (PEP 8 rule)")
 print("Always use 'is None' or 'is not None' (PEP 8 rule)")
 
 

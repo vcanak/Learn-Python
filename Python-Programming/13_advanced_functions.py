@@ -47,11 +47,9 @@ def square_func(x):
     return x ** 2
 
 
-# Lambda equivalent:
-square_lambda = lambda x: x ** 2  # noqa: E731 (teaching lambda syntax)
-
+# Lambda equivalent (used inline, not assigned to a variable per PEP 8):
 print(f"\nRegular function: square_func(5) = {square_func(5)}")
-print(f"Lambda: square_lambda(5) = {square_lambda(5)}")
+print(f"Lambda equivalent: {(lambda x: x ** 2)(5)}")
 
 # --- Example 1.2: Multiple arguments ---
 
@@ -60,10 +58,8 @@ def add_func(a, b):
     return a + b
 
 
-add_lambda = lambda a, b: a + b  # noqa: E731 (teaching lambda syntax)
-
 print(f"\nRegular: add_func(3, 7) = {add_func(3, 7)}")
-print(f"Lambda: add_lambda(3, 7) = {add_lambda(3, 7)}")
+print(f"Lambda equivalent: {(lambda a, b: a + b)(3, 7)}")
 
 # --- Example 1.3: Conditional expression (ternary) ---
 
@@ -72,10 +68,8 @@ def absolute_func(x):
     return x if x >= 0 else -x
 
 
-absolute_lambda = lambda x: x if x >= 0 else -x  # noqa: E731 (teaching lambda syntax)
-
 print(f"\nRegular: absolute_func(-7) = {absolute_func(-7)}")
-print(f"Lambda: absolute_lambda(-7) = {absolute_lambda(-7)}")
+print(f"Lambda equivalent: {(lambda x: x if x >= 0 else -x)(-7)}")
 
 # ============================================================================
 # LAMBDA WITH sorted()
